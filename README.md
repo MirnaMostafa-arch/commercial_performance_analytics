@@ -30,4 +30,4 @@ A five-page Power BI report that answers five business questions about sales, pr
 
 ## Author
 
-Mirna Mostafa | [LinkedIn] | msmeansbusiness@gmail.com
+Mirna Mostafa | [[LinkedIn](https://www.linkedin.com/in/mirna-mostafa-101169404/)] | msmeansbusiness@gmail.com
