@@ -4,7 +4,7 @@
 
 A five-page Power BI report covering sales performance, profitability, product mix, campaign efficiency and order fulfilment. Each page answers one business question. This README summarises the findings and gives recommendations for each page.
 
-![Executive Overview](../images/overview.png)
+![Executive Overview](../images/overview.jpg)
 
 ## Project overview
 
@@ -63,7 +63,7 @@ A five-page Power BI report covering sales performance, profitability, product m
 - Targets exist at month level only, so target achievement should be read at total level. Regional performance can be shown as contribution to revenue, not against target.
 - The data covers 20 months with no records for August 2025, and 2026 is incomplete.
 
-![Sales Performance Overview](../images/overview.png)
+![Sales Performance Overview](../images/overview.jpg)
 
 ## 2. Where Revenue Becomes Profit
 
@@ -99,7 +99,7 @@ A five-page Power BI report covering sales performance, profitability, product m
 - Year-over-year comparisons cover different months, so changes are approximate.
 - The data shows what changed, not why.
 
-![Where Revenue Becomes Profit](../images/sales.png)
+![Where Revenue Becomes Profit](../images/sales.jpg)
 
 ## 3. Product Portfolio: Profitability
 
@@ -140,7 +140,7 @@ A five-page Power BI report covering sales performance, profitability, product m
 - The weakest-product list is sorted by profit, not margin, so other low-margin products with higher sales may exist.
 - The Pareto chart shows the top 15 of about 60 products.
 
-![Product Portfolio](../images/product.png)
+![Product Portfolio](../images/product.jpg)
 
 ## 4. Campaign & Budget Efficiency
 
@@ -176,7 +176,7 @@ A five-page Power BI report covering sales performance, profitability, product m
 - Each campaign ran on a single channel, so campaign and channel effects cannot be separated.
 - Spring Launch (Email) and Spring Launch 2026 (Social) use different channels, so they are not a like-for-like comparison.
 
-![Campaign & Budget Efficiency](../images/campaign.png)
+![Campaign & Budget Efficiency](../images/campaign.jpg)
 
 ## 5. Order-to-Delivery Processing
 
@@ -217,7 +217,7 @@ A five-page Power BI report covering sales performance, profitability, product m
 - **The order-process table contains duplicate rows for some orders.** About 30 rows share an order_id with another row, and the page 5 status chart totals 97 against 80 distinct orders in the sales table. As a result, order counts on this page (such as 85 delivered in the status chart) are slightly inflated. The copies differ by about a day, so the averages are expected to shift only slightly, but this was not quantified. The distinct-order counts above come from the sales table.
 - Channel and priority comparisons rest on a small number of orders.
 
-![Order-to-Delivery Processing](../images/processing.png)
+![Order-to-Delivery Processing](../images/processing.jpg)
 
 ---
 
