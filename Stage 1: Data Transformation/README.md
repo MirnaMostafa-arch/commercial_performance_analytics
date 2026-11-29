@@ -1,10 +1,8 @@
-# Power BI Portfolio Project: Stage 1 - Data Transformation
+# Data Transformation Stage
 
 This stage takes **22 raw source tables** and uses **Power Query** to shape them into a **galaxy schema** (also called a fact constellation): several fact tables that share a common set of dimension tables.
 
 The result is **6 dimension tables**, **6 fact tables** and **1 security table**, ready to be connected into a data model in Power BI.
-
-A slide deck that walks through the same story is included: [`Stage1_Data_Transformation.pptx`](Stage1_Data_Transformation.pptx).
 
 ---
 
@@ -33,10 +31,6 @@ Following that order keeps the work easy to follow: every model table has a clea
 1. **snake_case headers:** every column header, in every table, was standardised to snake_case (for example, `Customer Name` becomes `customer_name`).
 2. **No duplicate rows in dimensions:** duplicates were removed from the dimension tables so each dimension row is unique.
 3. **Lowest grain for sales:** `fact_sales` is built on order line items, the lowest data grain. Columns holding totals or measures were removed.
-
-![Power Query overview of the queries](../images/stage1_power_query_overview.png)
-
-> *Screenshot: the Power Query editor showing the full list of queries.*
 
 ---
 
@@ -149,17 +143,13 @@ Steps are listed in the order they were built.
 - Generated with the DAX function `CALENDARAUTO()`, then year, quarter, month and day were extracted.
 - Created last, as the final step before connecting the data model.
 
-![fact_sales query in Power Query](../images/stage1_fact_sales_power_query.png)
-
-> *Screenshot: the `fact_sales` query and its applied steps.*
-
 ---
 
 ## Table types used
 
 - **Dimension tables** describe the "who, what, where and when" that facts are analysed by: customers, geography, products, campaigns and dates.
 - **Junk dimension (`dim_order_flags`)** gathers flag-style columns out of `fact_sales` into one small dimension so the fact table stays uncluttered.
-- **Factless fact (`fact_promotion_coverage`)** contains just two columns, full of keys that refer to other tables.
+- **Factless fact table (`fact_promotion_coverage`)** contains just two columns, full of keys that refer to other tables.
 - **Accumulating snapshot fact (`fact_order_process`)** follows the order process using invoice lines, INVOICES, payments and shipments.
 - **Security table (`security`)** is built from `user_details`.
 
@@ -185,14 +175,6 @@ A galaxy schema has more than one fact table, and those fact tables share dimens
 
 With every table built and `dim_date` created, the next stage is connecting these tables into the data model in Power BI.
 
-Note: once the model was connected, a gap was found between sales and campaigns. It was fixed with extra helper tables (a bridge table and a baseline table); that work is documented in [Stage 2 - Data Modeling](README_data_modeling.md).
+Note: once the model was connected, a gap was found between sales and campaigns. It was fixed with extra helper tables (a bridge table and a baseline table); that work is documented in [Stage 2 - Data Modeling](../Stage%202%3A%20Data%20Modeling/).
 
 ---
-
-## Repository contents
-
-| File | Description |
-|---|---|
-| `README.md` | This document |
-| `Stage1_Data_Transformation.pptx` | Slide deck walking through the transformation |
-| `../images/` | Screenshots referenced above |
