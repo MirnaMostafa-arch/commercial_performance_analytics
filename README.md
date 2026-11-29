@@ -1,9 +1,8 @@
-# Commercial Operations Dashboard | Power BI
--[Executive summary deck](Commercial Operations Review.pdf).
--[Dashboard PDF](Commercial_Operations.pdf).
+# Commercial Operations Dashboard | Power BI Data Modeling & Analysis Project
+
 A five-page Power BI report that answers five business questions about sales, profit, products, marketing and order fulfilment, with findings and recommendations for each.
 
-![Dashboard overview](../images/overview.png)
+![Dashboard overview](images/overview.jpg)
 
 **Tools:** Power BI Desktop, Power Query (M), DAX, galaxy schema (sales, targets, campaigns, inventory, order process)
 **Period:** Feb 2025 to Oct 2026
@@ -24,9 +23,16 @@ A five-page Power BI report that answers five business questions about sales, pr
 2. Find out why Electronics revenue fell, since it is the largest profit source.
 3. Resolve the five stuck orders and review payment collection.
 
-## Dig deeper
+## Dashboard
+- [Executive summary deck] (Commercial Operations Review.pdf)
+- [Dashboard PDF](Commercial_Operations.pdf)
+- [Dashboard PowerBI Destktop](Commercial_Operations.pbit)
 
-- [Full page-by-page analysis](Stage 3: Business Insight & Recommendation/ README.md): findings, recommendations, limitations and known data issues for each page
+## Dig deeper
+- [Step-by-step transformation walkthrough](<Stage 1: Data Transformation/>): the cleaning and shaping steps in Power Query, the issues found in the raw data, how each was handled, and any known data quality limitations
+- [Data model breakdown](<Stage 2: Data Modeling/>): the galaxy schema design, fact and dimension tables, relationships and cardinality, and the reasoning behind key modeling decisions
+- [Full page-by-page analysis](<Stage 3: Business Insight & Recommendation/>): findings, recommendations, limitations and known data issues for each page
+
 
 ## Author
 
