@@ -1,4 +1,4 @@
-# Power BI Portfolio Project: Stage 2 - Data Modeling
+Data Modeling
 
 Stage 1 produced the tables. This stage connects them into a **data model** in Power BI, finds where the model could not answer a business question, and fixes it.
 
