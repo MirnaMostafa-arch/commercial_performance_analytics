@@ -1,4 +1,4 @@
-Data Modeling
+## Data Modeling Stage
 
 Stage 1 produced the tables. This stage connects them into a **data model** in Power BI, finds where the model could not answer a business question, and fixes it.
 
@@ -23,12 +23,10 @@ The main fix: **`fact_sales` had no link to campaigns**, so there was no way to 
 
 The tables from Stage 1 were connected so that each fact table filters through the shared dimensions.
 
-![Full data model view](../images/stage2_model_overview.png)
+![Full data model view](../images/datamodel.PNG)
 
 > *Screenshot: the full model view in Power BI, showing all fact and dimension tables and their relationships.*
-
-<!-- TODO: add a short note on relationship cardinality and filter direction, and on the security table / row-level security if you want it documented in this stage. -->
-
+> 
 ---
 
 ## The problem
@@ -39,7 +37,7 @@ The tables from Stage 1 were connected so that each fact table filters through t
 
 A campaign applies to a **product during a date range**, so tagging a sale as "during a campaign" needs both the product and the date to match. I chose to fix this in Power Query rather than with DAX, so the model stays simple and the logic is visible in the data.
 
-![Model before the campaign link](../images/stage2_model_before.png)
+![Model before the campaign link](../images/model_before.png)
 
 > *Screenshot: the model before the fix, with `fact_sales` having no path to `dim_campaign`.*
 
@@ -56,7 +54,7 @@ A campaign applies to a **product during a date range**, so tagging a sale as "d
 
 The result is kept as `promo_table` (with dates). The old `fact_promotion_coverage` was **unloaded** from the model so there is a single source of truth.
 
-![promo_daily query in Power Query](../images/stage2_promo_daily_power_query.png)
+![promo_daily query in Power Query](../images/powerquery_promo_daily.PNG)
 
 > *Screenshot: the `promo_daily` query and its applied steps.*
 
@@ -112,7 +110,9 @@ Both merges returned very few matches, so the question was whether the **method 
 | Product **and** date (the real condition) | about 4 |
 | Baseline: product **and** date | about 3 |
 
-![Merge tests](../images/stage2_merge_tests.png)
+![Merge test with product](../images/testproduct.PNG)
+
+![Merge test with date](../images/testdate.PNG)
 
 > *Screenshot: the product-only and date-only merge tests with their match counts.*
 
@@ -135,7 +135,7 @@ What I kept:
 
 **Limitation:** campaign sales are too few to support revenue per spend or baseline/uplift analysis in this dataset.
 
-![Campaign page of the dashboard](../images/stage2_dashboard_campaign_page.png)
+![Campaign page of the dashboard](../images/campaign.jpg)
 
 > *Screenshot: the campaign page of the dashboard (Campaign Engagement & Budget Efficiency).*
 
@@ -155,10 +155,3 @@ What I kept:
 With the model connected and campaigns linked to sales, the next stage is the analysis and dashboard built on top of it.
 
 ---
-
-## Repository contents
-
-| File | Description |
-|---|---|
-| `README_data_modeling.md` | This document |
-| `../images/` | Screenshots referenced above |
