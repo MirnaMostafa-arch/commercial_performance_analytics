@@ -1,4 +1,4 @@
-# Power BI Portfolio Project: Stage 1 - Data Transformation
+# Stage 1 - Data Transformation
 
 This stage takes **22 raw source tables** and uses **Power Query** to shape them into a **galaxy schema** (also called a fact constellation): several fact tables that share a common set of dimension tables.
 
