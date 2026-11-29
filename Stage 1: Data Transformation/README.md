@@ -4,6 +4,7 @@ This stage takes **22 raw source tables** and uses **Power Query** to shape them
 
 The result is **6 dimension tables**, **6 fact tables** and **1 security table**, ready to be connected into a data model in Power BI.
 
+A slide deck that walks through the same story is included: Stage1_Data_Transformation.pptx.
 ---
 
 ## At a glance
