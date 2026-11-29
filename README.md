@@ -24,7 +24,7 @@ A five-page Power BI report that answers five business questions about sales, pr
 3. Resolve the five stuck orders and review payment collection.
 
 ## Dashboard
-- [Executive summary deck](Commercial_Operations_Review.pdf)
+- [Executive Summary & Insights deck](Commercial_Operations_Review.pdf)
 - [Dashboard PDF](Dashboard.pdf)
 - [Dashboard PowerBI Destktop](Commercial_Operations.pbit)
 
