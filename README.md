@@ -24,14 +24,14 @@ A five-page Power BI report that answers five business questions about sales, pr
 3. Resolve the five stuck orders and review payment collection.
 
 ## Dashboard
-- [Executive summary deck] (Commercial Operations Review.pdf)
+- [Executive summary deck] (Commercial_Operations_Review.pdf)
 - [Dashboard PDF](Commercial_Operations.pdf)
 - [Dashboard PowerBI Destktop](Commercial_Operations.pbit)
 
 ## Dig deeper
-- [Step-by-step transformation walkthrough](<Stage 1: Data Transformation/>): the cleaning and shaping steps in Power Query, the issues found in the raw data, how each was handled, and any known data quality limitations
-- [Data model breakdown](<Stage 2: Data Modeling/>): the galaxy schema design, fact and dimension tables, relationships and cardinality, and the reasoning behind key modeling decisions
-- [Full page-by-page analysis](<Stage 3: Business Insight & Recommendation/>): findings, recommendations, limitations and known data issues for each page
+- [Step-by-step transformation walkthrough](Stage%201%3A%20Data%20Transformation/): the cleaning and shaping steps in Power Query, the issues found in the raw data, how each was handled, and any known data quality limitations
+- [Data model breakdown](Stage%202%3A%20Data%20Modeling/): the galaxy schema design, fact and dimension tables, relationships and cardinality, and the reasoning behind key modeling decisions
+- [Full page-by-page analysis](Stage%203%3A%20Business%20Insight%20%26%20Recommendation/): findings, recommendations, limitations and known data issues for each page
 
 
 ## Author
