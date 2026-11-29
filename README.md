@@ -1,11 +1,12 @@
 # Commercial Operations Dashboard | Power BI
-
+-[Executive summary deck](Commercial Operations Review.pdf).
+-[Dashboard PDF](Commercial_Operations.pdf).
 A five-page Power BI report that answers five business questions about sales, profit, products, marketing and order fulfilment, with findings and recommendations for each.
 
-![Dashboard overview](images/01_sales_performance.png)
+![Dashboard overview](../images/overview.png)
 
 **Tools:** Power BI Desktop, Power Query (M), DAX, galaxy schema (sales, targets, campaigns, inventory, order process)
-**Period:** Feb 2025 to Oct 2026 | **Data source:** [add source]
+**Period:** Feb 2025 to Oct 2026
 
 ## What the analysis found
 
@@ -25,8 +26,7 @@ A five-page Power BI report that answers five business questions about sales, pr
 
 ## Dig deeper
 
-- [Full page-by-page analysis](ANALYSIS.md): findings, recommendations, limitations and known data issues for each page
-- [Dashboard PDF](Commercial_Operations.pdf)
+- [Full page-by-page analysis](Stage 3: Business Insight & Recommendation/ README.md): findings, recommendations, limitations and known data issues for each page
 
 ## Author
 
