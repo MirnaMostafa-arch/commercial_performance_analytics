@@ -5,6 +5,7 @@ A five-page Power BI report that answers five business questions about sales, pr
 ![Dashboard overview](images/overview.jpg)
 
 **Tools:** Power BI Desktop, Power Query (M), DAX, galaxy schema (sales, targets, campaigns, inventory, order process)
+
 **Period:** Feb 2025 to Oct 2026
 
 ## What the analysis found
