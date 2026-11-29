@@ -230,7 +230,3 @@ A five-page Power BI report covering sales performance, profitability, product m
 | Duplicate rows in the order-process table | Page 5 order counts are inflated | Keep one row per order in Power Query using Group By and rank (earliest order, ship and delivery dates), validated against sales order dates |
 | No payment terms | Cannot tell whether 32.8 days is late | Add payment terms to the data |
 | Different months in each year | Year-over-year growth is approximate | Compare like-for-like months, or wait for full years |
-
-## Skills demonstrated
-
-Data modelling (galaxy schema), DAX measures, Power Query (M), KPI and dashboard design, business storytelling, and data quality checks (reconciling totals across pages, finding duplicate rows, testing assumptions before drawing conclusions).
