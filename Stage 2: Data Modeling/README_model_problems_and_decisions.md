@@ -38,6 +38,12 @@ I put these columns in `dim_campaign` because the dates have no repetition. Ther
 
 I also checked that no campaigns overlap, so a single date never belongs to two campaigns.
 
+> ![custom_column](../images/m_campaign)
+> 
+> ![custom_column](../images/m_base_start)
+> 
+>  ![custom_column](../images/m_base_end)
+> 
 >  **[Screenshot placeholder: M code for `campaign_days`, `baseline_start` and `baseline_end` in Power Query]**
 
 ### Step 2: Identify which products each campaign ran on
