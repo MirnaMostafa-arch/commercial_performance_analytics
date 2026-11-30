@@ -4,6 +4,16 @@ This document covers the problems I ran into while building the data model, how 
 
 ---
 
+## The data model
+
+The tables from Stage 1 were connected so that each fact table filters through the shared dimensions.
+
+![Full data model view](../images/datamodel.PNG)
+
+> *Screenshot: the full model view in Power BI, showing all fact and dimension tables and their relationships.*
+> 
+---
+
 ## Problem 1: Linking Campaigns to Sales (Uplift Analysis)
 
 ### The goal
@@ -28,13 +38,15 @@ I put these columns in `dim_campaign` because the dates have no repetition. Ther
 
 I also checked that no campaigns overlap, so a single date never belongs to two campaigns.
 
-> 📸 **[Screenshot placeholder: M code for `campaign_days`, `baseline_start` and `baseline_end` in Power Query]**
+>  **[Screenshot placeholder: M code for `campaign_days`, `baseline_start` and `baseline_end` in Power Query]**
 
 ### Step 2: Identify which products each campaign ran on
 
 To measure the sales of the products a campaign was on, I used `fact_promotion_coverage`. It has two columns that connect a product to a campaign: the campaign key and the product key.
 
-> 📸 **[Screenshot placeholder: `fact_promotion_coverage` showing campaign key and product key]**
+![Fact promotion coverage](../images/promocoverage_dilemma.PNG)
+
+> **[Screenshot placeholder: `fact_promotion_coverage` showing campaign key and product key]**
 
 ### Step 3: Why that is not enough
 
@@ -50,25 +62,36 @@ To fix this, I built a helper table, `promo_daily`. It has one row per product p
 
 A sale can now be matched on **product and date**. If a sale's product and order date appear in this table, it happened during the campaign.
 
-> 📸 **[Screenshot placeholder: `promo_daily` table with `campaign_date`]**
+![Fact promo daily](../images/promodaily_finish.PNG)
+
+>  **[Screenshot placeholder: `promo_daily` table with `campaign_date`]**
 
 ### Step 5: Do the same for the baseline (`fact_baseline_daily`)
 
 Using the same technique, I built `fact_baseline_daily`. It expands each campaign's baseline window (`baseline_start` to `baseline_end`) into one row per product per date. This tags the baseline days, so campaign days can be compared with normal days.
 
-> 📸 **[Screenshot placeholder: `fact_baseline_daily` table]**
+![Fact baseline daily](../images/promobaseline_powerview.PNG)
+
+>  **[Screenshot placeholder: `fact_baseline_daily` table]**
 
 ### Step 6: Merge the helper into `fact_sales`
 
 I merged `promo_daily` into `fact_sales`, matching on `product_key` and `campaign_date`. Then I expanded the merged table to bring `campaign_key` into `fact_sales`. This was meant to tag each sale as "during a campaign" or not.
 
-> 📸 **[Screenshot placeholder: the merge step and the expanded `campaign_key` column]**
+> ![Fact promo daily](../images/promodaily_merge.PNG)
+
+> ![Fact promo daily](../images/promodaily_expand.PNG)
+
+
+>  **[Screenshot placeholder: the merge step and the expanded `campaign_key` column]**
 
 ### Step 7: The result
 
 `campaign_key` came out about **98% empty**. Only **4 rows** matched. The baseline merge was just as sparse, with about 3 matches.
 
 `fact_sales` has 200 rows in total, so the campaign-to-sales link covers about 2% of sales.
+
+![Fact promo daily](../images/promodaily_merge.PNG)
 
 > 📸 **[Screenshot placeholder: column profile of `campaign_key` showing the mostly empty column]**
 
@@ -84,8 +107,12 @@ To rule out an error in the merge, I went back to the merge step and tested each
 
 Each key matches on its own, so the merge works. The overlap is small because few sales were for a campaign product on a campaign day.
 
+![Fact promo daily](../images/promodaily_merge.PNG)
+
 > 📸 **[Screenshot placeholder: product-only merge test]**
 >
+> ![Fact promo daily](../images/promodaily_merge.PNG)
+
 > 📸 **[Screenshot placeholder: date-only merge test]**
 
 ### Conclusion
