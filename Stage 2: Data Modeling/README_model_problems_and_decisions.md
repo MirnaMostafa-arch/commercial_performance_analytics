@@ -64,13 +64,23 @@ The model needs to tell a sale whether it happened while the campaign was on.
 
 ### Step 4: Expand the campaign into daily rows (`promo_daily`)
 
-To fix this, I built a helper table, `promo_daily`. It has one row per product per campaign per date, covering every day between the campaign's start and end dates. The date column is `campaign_date`.
+To fix this, I built a helper table, `promo_daily`. By merging `dim_campaign` to `promo_daily`, we now have the start date and end date columns of each campaign.
 
-A sale can now be matched on **product and date**. If a sale's product and order date appear in this table, it happened during the campaign.
+![Fact promo daily](../images/dimcampaign_merge_promodaily.PNG)
+
+>  **[Screenshot placeholder: `promo_daily` table with `campaign_date`]**
+
+I created a custom column called `duration` that calculates how long each campaign lasts using M code.
+ 
+![Fact promo daily](../images/promodaily_mlang_custcol.PNG)
+
+>  **[Screenshot placeholder: `promo_daily` table with `campaign_date`]**
+
+It has one row per product per campaign per date, covering every day between the campaign's start and end dates. A sale can now be matched on **product and date**. If a sale's product and order date appear in this table, it happened during the campaign.
 
 ![Fact promo daily](../images/promodaily_finish.PNG)
 
->  **[Screenshot placeholder: `promo_daily` table with `campaign_date`]**
+>  **[Screenshot placeholder: `promo_daily` table]**
 
 ### Step 5: Do the same for the baseline (`fact_baseline_daily`)
 
