@@ -251,3 +251,11 @@ When a user assigned to the USA opens the report, the filter limits `dim_custome
 - **Security:** I used row-level security, so each person only sees the sales of their own region.
 - **Limitations:** Few campaign sales, duplicate rows in the order process table, monthly-only targets, and a small dataset.
 - **Takeaway:** The model is built to support these analyses. In two cases, the data itself set the limit.
+
+---
+
+## What's next
+
+With the model connected and campaigns linked to sales, the next stage is the analysis and dashboard built on top of it.
+
+---
