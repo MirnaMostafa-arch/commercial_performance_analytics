@@ -8,7 +8,7 @@ This document covers the problems I ran into while building the data model, how 
 
 The tables from Stage 1 were connected so that each fact table filters through the shared dimensions.
 
-![Full data model view](../images/datamodel.PNG)
+![Full data model view](../images/fulldatamodel.PNG)
 
 > *Screenshot: the full model view in Power BI, showing all fact and dimension tables and their relationships.*
 > 
@@ -91,9 +91,9 @@ I merged `promo_daily` into `fact_sales`, matching on `product_key` and `campaig
 
 `fact_sales` has 200 rows in total, so the campaign-to-sales link covers about 2% of sales.
 
-![Fact promo daily](../images/promodaily_merge.PNG)
+![Fact promo daily](../images/98empty.PNG)
 
-> 📸 **[Screenshot placeholder: column profile of `campaign_key` showing the mostly empty column]**
+>  **[Screenshot placeholder: column profile of `campaign_key` showing the mostly empty column]**
 
 ### Step 8: Checking that the merge was not the mistake
 
@@ -107,13 +107,13 @@ To rule out an error in the merge, I went back to the merge step and tested each
 
 Each key matches on its own, so the merge works. The overlap is small because few sales were for a campaign product on a campaign day.
 
-![Fact promo daily](../images/promodaily_merge.PNG)
+![Fact promo daily](../images/test1_with%20product.PNG)
 
-> 📸 **[Screenshot placeholder: product-only merge test]**
+>  **[Screenshot placeholder: product-only merge test]**
 >
-> ![Fact promo daily](../images/promodaily_merge.PNG)
+> ![Fact promo daily](../images/test2_with%20date.PNG)
 
-> 📸 **[Screenshot placeholder: date-only merge test]**
+>  **[Screenshot placeholder: date-only merge test]**
 
 ### Conclusion
 
@@ -143,7 +143,9 @@ I built `bridge_orders` as a small lookup table that links the two:
 2. Removed every column except `order_id` and `flag_key`.
 3. Removed duplicates, leaving one row per order.
 
-> 📸 **[Screenshot placeholder: `bridge_orders` in Power Query with its final two columns]**
+![bridge](../images/bridge_powerview.PNG)
+
+>  **[Screenshot placeholder: `bridge_orders` in Power Query with its final two columns]**
 
 ### How it connects in the model
 
@@ -156,6 +158,8 @@ I built `bridge_orders` as a small lookup table that links the two:
 - `order_id` is unique in `bridge_orders` (one row per order), but it can repeat in `fact_order_process`. That makes it one-to-many from the bridge to `fact_order_process`.
 
 A filter on `dim_order_flags` now flows through `bridge_orders` into `fact_order_process`. This lets the page break orders down by processing, shipped and delivered.
+
+![bridge](../images/bridge_connec.PNG)
 
 > 📸 **[Screenshot placeholder: relationship view showing `dim_order_flags`, `bridge_orders` and `fact_order_process`]**
 
@@ -179,11 +183,15 @@ The dataset contains customer and address information from several regions. Not 
 2. **Connection to the model.** I connected the `security` table to the **region** column in `dim_customer`. Because the dimensions filter the fact tables, a filter on the region in `dim_customer` flows through to the sales data connected to it.
 3. **Role with a DAX filter.** I created a security role that filters the `security` table to the person currently opening the file. The filter looks at the user's identity, so each person gets only the rows for their own region.
 
+![rls](../images/rls_dax.PNG)
+
 > 📸 **[Screenshot placeholder: the DAX formula used in the security role]**
 
 ### Example: a user with access to the USA
 
 When a user assigned to the USA opens the report, the filter limits `dim_customer` to USA customers. Every visual then shows only USA sales, and all other regions are hidden. They don't have to apply a filter themselves, because it is applied automatically.
+
+![rls](../images/rls_view.PNG)
 
 > 📸 **[Screenshot placeholder: the report viewed as a USA user, showing only USA sales]**
 
