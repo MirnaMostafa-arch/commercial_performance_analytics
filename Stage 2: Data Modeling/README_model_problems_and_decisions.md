@@ -161,7 +161,7 @@ A filter on `dim_order_flags` now flows through `bridge_orders` into `fact_order
 
 ![bridge](../images/bridge_connec.PNG)
 
-> 📸 **[Screenshot placeholder: relationship view showing `dim_order_flags`, `bridge_orders` and `fact_order_process`]**
+>  **[Screenshot placeholder: relationship view showing `dim_order_flags`, `bridge_orders` and `fact_order_process`]**
 
 ### Why this design
 
@@ -185,7 +185,7 @@ The dataset contains customer and address information from several regions. Not 
 
 ![rls](../images/rls_dax.PNG)
 
-> 📸 **[Screenshot placeholder: the DAX formula used in the security role]**
+>  **[Screenshot placeholder: the DAX formula used in the security role]**
 
 ### Example: a user with access to the USA
 
@@ -193,7 +193,7 @@ When a user assigned to the USA opens the report, the filter limits `dim_custome
 
 ![rls](../images/rls_view.PNG)
 
-> 📸 **[Screenshot placeholder: the report viewed as a USA user, showing only USA sales]**
+>  **[Screenshot placeholder: the report viewed as a USA user, showing only USA sales]**
 
 ### Why this design
 
