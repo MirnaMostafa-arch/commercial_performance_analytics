@@ -40,11 +40,11 @@ I also checked that no campaigns overlap, so a single date never belongs to two 
 
 > ![custom_column](../images/m_campaign)
 > 
+>  ![custom_column](../images/m_base_end)
+>
 > ![custom_column](../images/m_base_start)
 > 
->  ![custom_column](../images/m_base_end)
-> 
->  **[Screenshot placeholder: M code for `campaign_days`, `baseline_start` and `baseline_end` in Power Query]**
+>  **[Screenshot placeholder: M code for `campaign_days`, `baseline_end` and `baseline_start` in Power Query]**
 
 ### Step 2: Identify which products each campaign ran on
 
